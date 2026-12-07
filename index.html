@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>XLACK GYM — Personal Workout, Nutrition &amp; Transformation Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Shared SVG Gradients -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f2c4a6"/>
+        <stop offset="100%" stop-color="#d49672"/>
+      </linearGradient>
+      <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2a161a"/>
+        <stop offset="100%" stop-color="#140b0d"/>
+      </linearGradient>
+      <linearGradient id="shortGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e0222b"/>
+        <stop offset="100%" stop-color="#8c1018"/>
+      </linearGradient>
+      <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e5e9f0"/>
+        <stop offset="50%" stop-color="#9ca6b8"/>
+        <stop offset="100%" stop-color="#5d6678"/>
+      </linearGradient>
+      <radialGradient id="muscleGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff3b45" stop-opacity="0.95"/>
+        <stop offset="65%" stop-color="#e0222b" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#e0222b" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- ==================== CLEAN LOGGED-OUT AUTH VIEW (ONLY SCREEN WHEN LOGGED OUT) ==================== -->
+  <div id="authGate" class="auth-gate">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="brand-badge">PERSONAL TRAINING &amp; TRANSFORMATION</div>
+        <h1 class="logo"><span>X</span>LACK<br><em>GYM</em></h1>
+        <p class="auth-lead">Your private fitness workspace for structured 4-week workouts, interactive muscle-group form guides, English nutrition tracking, and weekly transformation photo comparisons.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tabLogin" data-auth-tab="login" role="tab" aria-selected="true">Login</button>
+          <button type="button" class="auth-tab" id="tabSignup" data-auth-tab="signup" role="tab" aria-selected="false">Create Profile</button>
+        </div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <h2>Welcome Back</h2>
+          <p class="auth-sub">Login with your username or email to open your private workspace.</p>
+          <div class="field">
+            <label for="loginId">Username or Email</label>
+            <input id="loginId" type="text" autocomplete="username" placeholder="Enter your username or email" required>
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <div class="pass-wrap">
+              <input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="eye-btn" data-toggle-pass="loginPass" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div id="loginErr" class="auth-msg error hide" role="alert"></div>
+          <button type="submit" class="btn-primary full">LOGIN TO WORKSPACE</button>
+          <p class="auth-switch">New to XLACK GYM? <button type="button" class="link-btn" data-auth-tab="signup">Create Profile</button></p>
+        </form>
+
+        <form id="signupForm" class="auth-form hide" novalidate>
+          <h2>Create Profile</h2>
+          <p class="auth-sub">Set up your private profile and starting fitness goal.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="suName">Full Name</label>
+              <input id="suName" type="text" maxlength="40" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="suUser">Username or Email</label>
+              <input id="suUser" type="text" autocomplete="username" maxlength="60" placeholder="Choose a username or email" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="suPass">Password</label>
+              <div class="pass-wrap">
+                <input id="suPass" type="password" autocomplete="new-password" placeholder="Min 6 characters" required>
+                <button type="button" class="eye-btn" data-toggle-pass="suPass" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="suPass2">Confirm Password</label>
+              <input id="suPass2" type="password" autocomplete="new-password" placeholder="Repeat password" required>
+            </div>
+          </div>
+          <div class="field-row three">
+            <div class="field"><label for="suAge">Age</label><input id="suAge" type="number" min="13" max="90" value="22"></div>
+            <div class="field"><label for="suHeight">Height (cm)</label><input id="suHeight" type="number" min="110" max="240" value="172"></div>
+            <div class="field"><label for="suWeight">Weight (kg)</label><input id="suWeight" type="number" min="30" max="250" value="70"></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="suSex">Sex</label>
+              <select id="suSex"><option value="1">Male</option><option value="0">Female</option></select>
+            </div>
+            <div class="field">
+              <label for="suGoal">Starting Fitness Goal</label>
+              <select id="suGoal">
+                <option value="350">Muscle Gain</option>
+                <option value="-400">Fat Loss</option>
+                <option value="0" selected>Strength &amp; Fitness</option>
+              </select>
+            </div>
+          </div>
+          <div id="signupErr" class="auth-msg error hide" role="alert"></div>
+          <button type="submit" class="btn-primary full">CREATE PROFILE &amp; START</button>
+          <p class="auth-switch">Already have a profile? <button type="button" class="link-btn" data-auth-tab="login">Login here</button></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTHENTICATED PRIVATE WORKSPACE ==================== -->
+  <div id="appShell" class="app-shell hide">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <span class="logo-sm"><span>X</span>LACK <em>GYM</em></span>
+          <span class="pill-tag" id="headerTag">15 Muscle Libraries · 69 Meals</span>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Main sections">
+          <button type="button" class="nav-btn active" data-tab="plan">Workout</button>
+          <button type="button" class="nav-btn" data-tab="lib">Body &amp; Library</button>
+          <button type="button" class="nav-btn" data-tab="meals">Meals (1–69)</button>
+          <button type="button" class="nav-btn" data-tab="photos">Transformation</button>
+          <button type="button" class="nav-btn" data-tab="diet">Diet Calc</button>
+          <button type="button" class="nav-btn" data-tab="me">Profile</button>
+          <button type="button" class="nav-btn admin-nav hide" id="navAdminBtn" data-tab="admin">Admin Monitor</button>
+        </nav>
+
+        <div class="user-pill" id="userPill">
+          <div class="avatar" id="userAvatar">U</div>
+          <div class="user-meta">
+            <strong id="userDisplay">Athlete</strong>
+            <small id="userGoalBadge">Personal Session</small>
+          </div>
+          <button type="button" class="btn-ghost-sm" id="topSignOut">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TAB 1: WORKOUT SPLIT -->
+      <section id="tab-plan" class="tab-panel">
+        <div id="todayBanner"></div>
+        <div class="controls-bar">
+          <div class="weeks" id="weeksRow" role="tablist" aria-label="Training week"></div>
+          <div class="mode-toggle" role="group" aria-label="Session volume">
+            <button type="button" data-mode="full" class="active">Full Session</button>
+            <button type="button" data-mode="focused">Focused (4 / muscle)</button>
+          </div>
+        </div>
+        <div class="strip" id="dayStrip"></div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-head"><span>Completed this week</span><strong id="weekStat">0 / 0</strong></div>
+            <div class="progress-bar"><i id="weekBar"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>4-Week Program</span><strong id="monthStat">0 / 0</strong></div>
+            <div class="progress-bar"><i id="monthBar"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Today's Est. Time</span><strong id="todayDurationStat">0 min</strong></div>
+            <small class="stat-sub" id="todaySetsStat">0 total sets</small>
+          </div>
+        </div>
+        <div class="coach-note" id="weekNote"></div>
+        <div id="daysContainer"></div>
+        <div class="bottom-actions">
+          <button type="button" class="btn-link-muted" id="resetTicksBtn">Reset my workout ticks</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: INTERACTIVE BODY MODEL & 15 MUSCLE LIBRARIES -->
+      <section id="tab-lib" class="tab-panel hide">
+        <div class="lib-hero">
+          <div>
+            <h2>ANATOMICAL BODY MAP &amp; EXERCISE LIBRARY</h2>
+            <p class="sub">Click any muscle on the dark-red body model or strip below to inspect numbered exercises, mSCORE, equipment, and detailed form instructions.</p>
+          </div>
+          <div class="lib-search-box">
+            <input type="search" id="libSearch" placeholder="Search exercise, muscle, or equipment (e.g. Wrist Curl, Forearms, Band)..." aria-label="Search exercises">
+          </div>
+        </div>
+        <div class="anatomy-hub">
+          <div class="anatomy-models" id="interactiveAnatomy"></div>
+          <div class="anatomy-side">
+            <div class="muscle-strip-title">
+              <h3>SELECT MUSCLE GROUP (15 LIBRARIES)</h3>
+              <button type="button" class="btn-ghost-sm" id="btnShowAllMuscles">Show All Cards</button>
+            </div>
+            <div class="muscle-thumb-strip" id="muscleThumbStrip"></div>
+          </div>
+        </div>
+        <div class="lib-filters">
+          <div class="muscle-pills" id="musclePills"></div>
+          <div class="level-filter" id="levelFilter">
+            <button type="button" data-lvl="all" class="active">All Levels</button>
+            <button type="button" data-lvl="Beginner">Beginner</button>
+            <button type="button" data-lvl="Intermediate">Intermediate</button>
+            <button type="button" data-lvl="Advanced">Advanced</button>
+          </div>
+        </div>
+        <div id="muscleDirectory" class="muscle-grid"></div>
+        <div id="libHeaderArea"></div>
+        <div id="libList" class="wiki-grid"></div>
+      </section>
+
+      <!-- TAB 3: 69-MEAL NUTRITION ENCYCLOPEDIA (1 TO 69) -->
+      <section id="tab-meals" class="tab-panel hide">
+        <div class="lib-hero">
+          <div>
+            <h2>COMPLETE 69-MEAL NUTRITION LIBRARY (1–69)</h2>
+            <p class="sub">Explore every food from #1 Banana to #69 Casein Recovery — exact protein quality, macros, benefits, and best time to eat.</p>
+          </div>
+          <div class="lib-search-box">
+            <input type="search" id="mealSearch" placeholder="Search #1 Banana, Paneer, Chicken, Oats, Protein..." aria-label="Search 69 meals">
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-head"><span>Today's Logged Meals</span><strong id="mealCountStat">0 meals</strong></div>
+            <small class="stat-sub">Tap "+ Add to My Day" on any meal card</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Logged Protein</span><strong id="mealProStat">0 g</strong></div>
+            <small class="stat-sub" id="mealCarbFatStat">0 g Carbs · 0 g Fats</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Logged Calories</span><strong id="mealCalStat">0 kcal</strong></div>
+            <small class="stat-sub"><button type="button" class="btn-link-muted" id="clearMealLogBtn">Clear today's meal log</button></small>
+          </div>
+        </div>
+        <div class="muscle-pills" id="mealCatPills" style="margin-bottom:14px"></div>
+        <div id="mealsGrid" class="meals-grid"></div>
+      </section>
+
+      <!-- TAB 4: TRANSFORMATION & WEEKLY/MONTHLY PHOTO LIBRARY -->
+      <section id="tab-photos" class="tab-panel hide">
+        <div class="lib-hero">
+          <div>
+            <h2>TRANSFORMATION &amp; PROGRESS GALLERY</h2>
+            <p class="sub">Upload your weekly, monthly, 6-month, and 1-year progress photos. Compare Week 1 directly against your latest transformation.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-head"><span>Total Progress Photos</span><strong id="phTotalStat">0 photos</strong></div>
+            <small class="stat-sub">Private to your own account</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Weight Change</span><strong id="phDeltaStat">--</strong></div>
+            <small class="stat-sub" id="phWeightRangeSub">Upload 2+ weighed photos to track change</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-head"><span>Latest Milestone</span><strong id="phLatestStat">None yet</strong></div>
+            <small class="stat-sub" id="phSpanStat">Start with Week 1 today</small>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3>UPLOAD PROGRESS PHOTO</h3>
+          <div class="photo-upload-layout">
+            <label class="photo-dropzone" for="phFileInput" id="phDropzone">
+              <input type="file" id="phFileInput" accept="image/*" class="hide">
+              <img id="phPreviewImg" class="ph-preview hide" alt="Selected progress photo preview">
+              <div id="phDropPrompt" class="ph-drop-prompt">
+                <strong>+ SELECT OR DROP PHOTO</strong>
+                <span>Front, Side, or Back progress photo (JPG / PNG / WebP)</span>
+              </div>
+            </label>
+            <div class="photo-form-fields">
+              <div class="form-grid" style="margin-bottom:10px">
+                <div class="field">
+                  <label for="phMilestone">Timeline Milestone</label>
+                  <select id="phMilestone">
+                    <option value="Week 1">Week 1 (Starting Point)</option>
+                    <option value="Week 2">Week 2</option>
+                    <option value="Week 3">Week 3</option>
+                    <option value="Week 4">Week 4 (1 Month)</option>
+                    <option value="Month 2">Month 2</option>
+                    <option value="Month 3">Month 3</option>
+                    <option value="Month 4">Month 4</option>
+                    <option value="Month 6">Month 6</option>
+                    <option value="Month 9">Month 9</option>
+                    <option value="1 Year">1 Year</option>
+                  </select>
+                </div>
+                <div class="field"><label for="phDate">Photo Date</label><input id="phDate" type="date"></div>
+                <div class="field">
+                  <label for="phPose">Pose / Angle</label>
+                  <select id="phPose">
+                    <option value="Front">Front View</option>
+                    <option value="Side">Side Profile</option>
+                    <option value="Back">Back View</option>
+                    <option value="Flex">Flexed / Pump</option>
+                  </select>
+                </div>
+                <div class="field"><label for="phWeight">Body Weight (kg)</label><input id="phWeight" type="number" step="0.1" min="25" max="250" placeholder="e.g. 72.5"></div>
+                <div class="field"><label for="phBodyFat">Body Fat % (optional)</label><input id="phBodyFat" type="number" step="0.5" min="3" max="60" placeholder="e.g. 16"></div>
+                <div class="field"><label for="phNotes">Notes (Gain / Loss / Goal)</label><input id="phNotes" type="text" maxlength="120" placeholder="e.g. Lean bulk start, chest pump"></div>
+              </div>
+              <button type="button" class="btn-primary full" id="phUploadBtn">SAVE PHOTO TO MY LIBRARY</button>
+              <p id="phUploadMsg" class="sub" style="margin-top:8px"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" id="phCompareCard">
+          <div class="compare-head">
+            <div>
+              <h3>SIDE-BY-SIDE COMPARISON (BEFORE VS AFTER)</h3>
+              <p class="sub">Compare Week 1 / Month 1 against Month 4, Month 6, or 1 Year side by side.</p>
+            </div>
+            <div class="compare-badge" id="phCompareDeltaBadge">Upload 2+ photos to compare</div>
+          </div>
+          <div class="compare-selectors">
+            <div class="field"><label for="phCompareLeft">Before / Left Photo</label><select id="phCompareLeft"></select></div>
+            <div class="field"><label for="phCompareRight">After / Right Photo</label><select id="phCompareRight"></select></div>
+          </div>
+          <div class="compare-grid" id="phCompareGrid"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="compare-head" style="margin-bottom:12px">
+            <h3>MY TRANSFORMATION TIMELINE LIBRARY</h3>
+            <div class="muscle-pills" id="phFilterPills">
+              <button type="button" data-ph-filter="all" class="active">All Photos</button>
+              <button type="button" data-ph-filter="weekly">Weekly (W1–W4)</button>
+              <button type="button" data-ph-filter="monthly">Monthly / 1 Year</button>
+              <button type="button" data-ph-filter="Front">Front</button>
+              <button type="button" data-ph-filter="Side">Side</button>
+              <button type="button" data-ph-filter="Back">Back</button>
+            </div>
+          </div>
+          <div id="phGalleryGrid" class="photo-gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: BODY NUMBERS & DIET CALCULATOR -->
+      <section id="tab-diet" class="tab-panel hide">
+        <div class="section-head">
+          <h2>BODY NUMBERS &amp; MACRO CALCULATOR</h2>
+          <p class="sub">Pre-loaded with your personal profile metrics. Calculate BMI, target weight, daily calories, protein, carbs, and fats.</p>
+        </div>
+        <div class="panel-card">
+          <div class="form-grid">
+            <div class="field"><label for="dHeight">Height (cm)</label><input id="dHeight" type="number" min="110" max="240"></div>
+            <div class="field"><label for="dWeight">Weight (kg)</label><input id="dWeight" type="number" min="30" max="250"></div>
+            <div class="field"><label for="dAge">Age</label><input id="dAge" type="number" min="13" max="90"></div>
+            <div class="field"><label for="dSex">Sex</label><select id="dSex"><option value="1">Male</option><option value="0">Female</option></select></div>
+            <div class="field"><label for="dActivity">Activity Level</label><select id="dActivity"><option value="1.4">Light (3 gym days)</option><option value="1.55" selected>Moderate (5 gym days)</option><option value="1.7">High (6-7 intense days)</option></select></div>
+            <div class="field"><label for="dGoal">Goal</label><select id="dGoal"><option value="-400">Fat Loss (-400 kcal)</option><option value="0">Maintain Weight</option><option value="350">Muscle Gain (+350 kcal)</option></select></div>
+          </div>
+          <button type="button" class="btn-primary full" id="calcPlanBtn">CALCULATE &amp; SAVE TO MY PROFILE</button>
+        </div>
+        <div id="dietResultsWrap" class="hide">
+          <div class="metrics-grid" id="dietMetricsGrid"></div>
+          <div class="coach-note" id="dietSummaryMsg"></div>
+        </div>
+        <h3 class="sub-heading">EAT VS LIMIT</h3>
+        <div class="nutrition-two">
+          <div class="nut-box good">
+            <strong>PRIORITIZE</strong>
+            <ul>
+              <li>Eggs, paneer, Greek yogurt, chicken breast, fish, soy chunks, dal</li>
+              <li>Bananas, apples, papaya, pomegranate, berries &amp; soaked almonds</li>
+              <li>Rolled oats, brown/white rice, whole-wheat roti, quinoa, sweet potato</li>
+              <li>Spinach, broccoli, beetroot, mixed salad &amp; 3-4 L water</li>
+            </ul>
+          </div>
+          <div class="nut-box bad">
+            <strong>LIMIT</strong>
+            <ul>
+              <li>Sugary sodas, packaged fruit juices &amp; energy drinks</li>
+              <li>Deep-fried snacks, burgers, chips &amp; bakery biscuits</li>
+              <li>Added table sugar and heavy sweets</li>
+              <li>Heavy oily meals right before sleep</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PERSONAL PROFILE -->
+      <section id="tab-me" class="tab-panel hide">
+        <div class="profile-header-card">
+          <div class="avatar lg" id="profAvatar">U</div>
+          <div>
+            <h2 id="profTitle">Athlete Profile</h2>
+            <p class="sub" id="profAccountMeta">Private Session</p>
+          </div>
+        </div>
+        <div class="stats-grid four">
+          <div class="stat-card"><span>Workouts Completed</span><strong id="pStatDone">0</strong></div>
+          <div class="stat-card"><span>Saved Exercises</span><strong id="pStatFav">0</strong></div>
+          <div class="stat-card"><span>Personal Records</span><strong id="pStatPr">0</strong></div>
+          <div class="stat-card"><span>Active Goal</span><strong id="pStatGoal">Maintain</strong></div>
+        </div>
+        <div class="panel-card">
+          <h3>PERSONAL DETAILS</h3>
+          <div class="form-grid">
+            <div class="field"><label for="pName">Display Name</label><input id="pName" type="text" maxlength="40"></div>
+            <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="13" max="90"></div>
+            <div class="field"><label for="pHeight">Height (cm)</label><input id="pHeight" type="number" min="110" max="240"></div>
+            <div class="field"><label for="pWeight">Weight (kg)</label><input id="pWeight" type="number" min="30" max="250"></div>
+            <div class="field"><label for="pSex">Sex</label><select id="pSex"><option value="1">Male</option><option value="0">Female</option></select></div>
+            <div class="field"><label for="pGoal">Training Goal</label><select id="pGoal"><option value="-400">Fat Loss</option><option value="0">Maintain</option><option value="350">Muscle Gain</option></select></div>
+          </div>
+          <button type="button" class="btn-primary full" id="saveProfBtn">SAVE PROFILE CHANGES</button>
+          <p id="profSaveMsg" class="save-toast hide"></p>
+        </div>
+        <div class="panel-card">
+          <h3>MY PERSONAL RECORDS (PRs)</h3>
+          <div id="prBoard" class="pr-list"></div>
+        </div>
+        <div class="panel-card">
+          <h3>MY WORKOUT EXCEL / CSV EXPORT</h3>
+          <p class="sub">Download your personal 4-week workout log as an Excel-compatible CSV file.</p>
+          <div class="btn-row">
+            <button type="button" class="btn-outline" id="exportCsvBtn">DOWNLOAD MY WORKOUT EXCEL (.CSV)</button>
+            <button type="button" class="btn-danger-outline" id="signOutBtn">LOGOUT OF ACCOUNT</button>
+          </div>
+          <textarea id="csvFallback" class="csv-box hide" readonly aria-label="CSV export"></textarea>
+        </div>
+      </section>
+
+      <!-- TAB 7: ADMIN MONITOR (Server-verified admin account ONLY; zero hardcoded email in public HTML) -->
+      <section id="tab-admin" class="tab-panel hide">
+        <div class="profile-header-card">
+          <div class="avatar lg">A</div>
+          <div>
+            <h2>ADMIN MONITOR &amp; EXCEL / EMAIL SYNC</h2>
+            <p class="sub" id="adminOwnerMeta">Connected Owner Email · Live tracking of every user login, workout session, PR &amp; meal log.</p>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3>MASTER EXCEL REPORTS &amp; EMAIL REPORT</h3>
+          <p class="sub">Every user signup, login, workout tick, photo upload, and PR update is appended to <code>logs/xlack_master_activity.csv</code> &amp; <code>logs/xlack_users_summary.csv</code>.</p>
+          <div class="btn-row">
+            <a class="btn-primary" href="/api/admin/export-users.csv" download="xlack-users-summary.csv" style="text-decoration:none">DOWNLOAD USERS EXCEL (.CSV)</a>
+            <a class="btn-outline" href="/api/admin/export-activity.csv" download="xlack-master-activity.csv" style="text-decoration:none">DOWNLOAD FULL ACTIVITY LOG (.CSV)</a>
+            <button type="button" class="btn-outline" id="emailGmailBtn">OPEN SUMMARY IN GMAIL</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3>AUTOMATIC GMAIL SMTP ALERT SETUP</h3>
+          <p class="sub">Paste your 16-character Google App Password (Google Account &rarr; Security &rarr; 2-Step Verification &rarr; App Passwords) to receive automatic alerts when any user signs in or updates a session:</p>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="field"><label for="adminAppPass">Gmail App Password (16 chars)</label><input id="adminAppPass" type="password" placeholder="xxxx xxxx xxxx xxxx"></div>
+            <div class="field"><label for="adminWebhook">Optional Google Sheets / Apps Script Webhook URL</label><input id="adminWebhook" type="text" placeholder="https://script.google.com/macros/s/.../exec"></div>
+            <div class="field" style="justify-content:flex-end">
+              <label><input type="checkbox" id="chkNotifyLogin" checked> Email on User Login / Signup</label>
+              <label><input type="checkbox" id="chkNotifyWorkout" checked> Email on Session Updates</label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="saveMailConfigBtn">SAVE GMAIL SYNC SETTINGS</button>
+            <button type="button" class="btn-outline" id="testGmailBtn">SEND TEST EMAIL</button>
+          </div>
+          <p id="adminMailStatus" class="sub" style="margin-top:10px"></p>
+        </div>
+        <div class="panel-card">
+          <h3>REGISTERED USERS &amp; SESSION TRACKER</h3>
+          <div id="adminUsersTableWrap" class="table-wrap"></div>
+        </div>
+        <div class="panel-card">
+          <h3>RECENT LIVE ACTIVITY LOG</h3>
+          <div id="adminRecentLogs" class="log-feed"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ACTIVE WORKOUT & EXERCISE GUIDE MODAL (Contains In-Workout Rest Timer) -->
+  <div class="modal-overlay" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <span class="modal-kicker" id="modalGroupKicker">CHEST</span>
+          <h3 id="modalTitle">Exercise Name</h3>
+          <div class="modal-sub" id="modalMeta">4 x 12 · Est. 6 min · Rest 60s</div>
+        </div>
+        <div class="modal-top-actions">
+          <button type="button" class="icon-btn" id="modalFavBtn" aria-label="Save to favorites">&#9733;</button>
+          <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close guide">&#10005;</button>
+        </div>
+      </div>
+      <div class="stage-card">
+        <svg id="modalStageSvg" class="stage-svg" viewBox="0 0 220 150" role="img" aria-label="Animated human demonstration"></svg>
+        <div class="anatomy-badge" id="modalAnatomy"></div>
+        <div class="phase-pill" id="modalPhasePill">SETUP · 1s</div>
+        <div class="stage-caption" id="modalCaption">Assume starting position with controlled posture.</div>
+      </div>
+      <div class="tempo-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      <div class="stage-controls">
+        <div class="ctl-group">
+          <button type="button" id="modalPlayBtn">Pause</button>
+          <button type="button" data-speed="0.5">0.5x</button>
+          <button type="button" data-speed="1" class="active">1x</button>
+          <button type="button" data-speed="1.5">1.5x</button>
+        </div>
+        <span class="rep-readout" id="modalRepReadout">Rep 1</span>
+      </div>
+      <div class="workout-timer-box" id="workoutTimerBox">
+        <div class="wt-info">
+          <span class="wt-label">SET REST TIMER</span>
+          <strong class="wt-clock" id="wtClock">00:00</strong>
+        </div>
+        <div class="wt-buttons">
+          <button type="button" data-rest="30">30s</button>
+          <button type="button" data-rest="60">60s</button>
+          <button type="button" data-rest="90">90s</button>
+          <button type="button" data-rest="120">120s</button>
+          <button type="button" id="wtStopBtn" class="wt-stop hide">Stop</button>
+        </div>
+      </div>
+      <div class="info-badges" id="modalBadges"></div>
+      <p class="modal-about" id="modalAbout"></p>
+      <div class="guide-grid">
+        <div class="guide-block"><h4>POSITION &amp; EXECUTION</h4><ol class="steps-list" id="modalSteps"></ol></div>
+        <div class="guide-block"><h4>POSTURE CUES</h4><ul class="cues-list" id="modalCues"></ul></div>
+      </div>
+      <div class="mistake-alert" id="modalMistake"></div>
+      <div class="log-bar">
+        <div class="log-input"><label for="modalWeightInput">Working Weight (kg)</label><input id="modalWeightInput" type="number" step="0.5" min="0" placeholder="e.g. 40"></div>
+        <div class="pr-badge" id="modalPrBadge"></div>
+      </div>
+      <div class="modal-nav">
+        <button type="button" class="btn-outline" id="modalPrevBtn">&#8592; PREV</button>
+        <button type="button" class="btn-primary" id="modalDoneBtn">MARK DONE</button>
+        <button type="button" class="btn-outline" id="modalNextBtn">NEXT &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="meals-data.js"></script>
+  <script defer src="human-animator.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
